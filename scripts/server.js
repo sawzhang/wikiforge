@@ -84,7 +84,7 @@ function sidebar(active = '') {
 }
 
 // ---------- page shell ----------
-function shell(title, bodyHtml, active = '') {
+function shell(title, bodyHtml, active = '', lang = 'en') {
   return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · 知识库</title>${STYLE}</head><body>
 <input type="checkbox" id="navT" hidden><input type="checkbox" id="askT" hidden>
@@ -92,6 +92,7 @@ function shell(title, bodyHtml, active = '') {
   <label for="navT" class="icon nav-ic">☰</label>
   <a class="brand" href="/">✦ 知识库</a>
   <form class="find" action="/search"><input name="q" placeholder="搜索知识库…" autocomplete="off"></form>
+  <button class="lang" onclick="toggleLang()" title="切换中英文">${lang === 'zh' ? 'EN' : '中'}</button>
   <label for="askT" class="icon ask-ic" title="Ask">✦ Ask</label>
 </header>
 <div class="wrap">
@@ -117,7 +118,8 @@ a{color:var(--clay2);text-decoration:none}a:hover{text-decoration:underline}
 .top .find input{width:100%;background:#fff;border:1px solid var(--line);color:var(--ink);padding:9px 14px;border-radius:10px;font-size:14px}
 .top .find input:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 3px #d9775722}
 .icon{cursor:pointer;color:var(--ink2);font-size:14px;user-select:none}
-.ask-ic{margin-left:auto;font-family:var(--serif);font-weight:600;border:1px solid var(--line);padding:6px 12px;border-radius:9px;background:#fff}
+.lang{margin-left:auto;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:6px 11px;border-radius:9px;font-size:13px;font-weight:600;font-family:var(--serif)}.lang:hover{border-color:var(--clay);color:var(--clay2)}
+.ask-ic{font-family:var(--serif);font-weight:600;border:1px solid var(--line);padding:6px 12px;border-radius:9px;background:#fff}
 .ask-ic:hover{border-color:var(--clay);color:var(--clay2)}
 .nav-ic{display:none;font-size:20px}
 .wrap{display:flex;min-height:calc(100vh - 56px)}
@@ -165,6 +167,7 @@ a{color:var(--clay2);text-decoration:none}a:hover{text-decoration:underline}
 </style>`;
 
 const CHAT_JS = `<script>
+function toggleLang(){var zh=document.cookie.indexOf('lang=zh')>=0;document.cookie='lang='+(zh?'en':'zh')+';path=/;max-age=31536000';location.reload();}
 const log=document.getElementById('log'),form=document.getElementById('askForm'),q=document.getElementById('q'),send=document.getElementById('send');
 const hist=[];
 q.addEventListener('input',()=>{q.style.height='auto';q.style.height=Math.min(q.scrollHeight,120)+'px';});
@@ -180,10 +183,15 @@ form.addEventListener('submit',async e=>{e.preventDefault();const text=q.value.t
   send.disabled=false;q.focus();});
 </script>`;
 
+function langOf(req) {
+  return /(?:^|;\s*)lang=zh(?:;|$)/.test(req.headers.cookie || '') ? 'zh' : 'en';
+}
+
 // ---------- routes ----------
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, `http://localhost:${PORT}`);
   const p = decodeURIComponent(u.pathname);
+  const lang = langOf(req);
 
   if (p === '/api/search') {
     const r = core.search(u.searchParams.get('q') || '', 10);
@@ -212,24 +220,26 @@ const server = http.createServer(async (req, res) => {
     const items = hits.length ? hits.map(h => `<li><a href="/${h.slug}">${esc(h.title)}</a><span class="sc">${h.score}</span></li>`).join('')
       : (q ? '<li>未找到结果。试试右上角 ✦ Ask 直接提问。</li>' : '');
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-    res.end(shell(`搜索: ${q}`, `<h1>搜索 “${esc(q)}”</h1><ul class="results">${items}</ul>`)); return;
+    res.end(shell(`搜索: ${q}`, `<h1>搜索 “${esc(q)}”</h1><ul class="results">${items}</ul>`, '', lang)); return;
   }
 
   if (p === '/') {
-    const idx = core.readIndex() || '# 知识库\n\n_index.md 不存在';
+    // homepage: prefer translated index headers if a _index.zh exists, else EN
+    const idx = (lang === 'zh' && core.getPage('_index.zh')) || core.readIndex() || '# 知识库\n\n_index.md 不存在';
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-    res.end(shell('首页', mdToHtml(idx), '/')); return;
+    res.end(shell('首页', mdToHtml(idx), '/', lang)); return;
   }
 
   const slug = p.replace(/^\//, '').replace(/\.md$/, '');
-  const md = core.getPage(slug);
+  // language: when zh, serve {slug}.zh.md if it exists, else fall back to EN.
+  const md = (lang === 'zh' && core.getPage(slug + '.zh')) || core.getPage(slug);
   if (md == null) {
     res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' });
-    res.end(shell('未找到', `<h1>页面未找到</h1><p><code>${esc(slug)}</code> 不存在。</p><p><a href="/">← 返回首页</a></p>`)); return;
+    res.end(shell('未找到', `<h1>页面未找到</h1><p><code>${esc(slug)}</code> 不存在。</p><p><a href="/">← 返回首页</a></p>`, '', lang)); return;
   }
   const title = (md.match(/^#\s+(.+)/m) || [])[1] || slug;
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-  res.end(shell(title, mdToHtml(md), slug));
+  res.end(shell(title, mdToHtml(md), slug, lang));
 });
 
 server.listen(PORT, () => console.log(`知识平台运行中 / Knowledge platform at http://localhost:${PORT}`));

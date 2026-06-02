@@ -30,6 +30,7 @@ Most "chat with your docs" tools are RAG: chunk everything, embed it, retrieve f
 - **Multi-source ingestion** — Twitter/X (via bb-browser), arXiv papers + PDFs, RSS, YouTube transcripts, Xiaohongshu — on a rotation with per-cycle rate limits and rotation to avoid blocks.
 - **LLM + wiki chatbot** — ask questions in natural language; it retrieves relevant pages and streams a **cited** answer (`scripts/core.js` → `ask()`). No vector DB.
 - **Web UI** — warm editorial design, file-tree sidebar, reader, and a streaming **Ask** chat panel (`scripts/server.js`).
+- **Bilingual** — pages auto-translate to Chinese on compile (`{slug}.zh.md`); a 中/EN toggle switches the whole site, with graceful fallback (`scripts/translate.js`).
 - **MCP server** — exposes the knowledge base as tools (`search_knowledge` / `get_page` / `ask` / `list_recent` / `ingest`) over stdio + HTTP, so any agent (Claude, etc.) can query and write back (`scripts/mcp-server.js`).
 - **Health & honesty** — contradiction detection, append-only logs/journal, and scrapers that surface failures instead of silently faking success.
 

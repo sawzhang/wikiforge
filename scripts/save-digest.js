@@ -377,6 +377,10 @@ function rebuildIndex() {
 > Auto-maintained by the compile process. Last updated: ${new Date().toISOString()}
 > Stats: ${stats.companies} companies, ${stats.concepts} concepts, ${stats.people} people, ${stats.coffee} coffee, ${stats.investing} investing, ${stats.reflection} reflection, ~${stats.totalWords} words
 
+## Daily Digests
+
+${dailies.map(d => `- [${d.slug}](_daily/${d.file})`).join('\n') || '(none yet)'}
+
 ## Companies
 
 ${companies.map(c => `- [${c.title}](companies/${c.file})`).join('\n') || '(none yet)'}
@@ -404,10 +408,6 @@ ${reflection.map(r => `- [${r.title}](reflection/${r.file})`).join('\n') || '(no
 ## Timeline
 
 - [Model Releases](timeline/model-releases.md)
-
-## Daily Digests
-
-${dailies.map(d => `- [${d.slug}](_daily/${d.file})`).join('\n') || '(none yet)'}
 `;
 
   atomicWrite(path.join(WIKI_DIR, '_index.md'), index);

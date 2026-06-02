@@ -308,6 +308,15 @@ function runCycle(opts = {}) {
     log('index: rebuilt');
   } catch (e) { log(`index: rebuild failed ${(e.message || '').slice(0, 60)}`); }
 
+  // Bilingual: translate pages updated this cycle to Chinese (incremental — `stale`
+  // only re-translates pages whose .md is newer than their .zh.md, so this is cheap).
+  if (daemonCfg.bilingual !== false && report.compile?.ran) {
+    try {
+      execSync('node scripts/translate.js stale', { cwd: ROOT, timeout: 600000, stdio: 'pipe' });
+      log('translate: zh updated');
+    } catch (e) { log(`translate: failed ${(e.message || '').slice(0, 60)}`); }
+  }
+
   // Advance rotation + scrapeCount
   const state = sd.loadState();
   state.scrapeCount = (state.scrapeCount || 0) + 1;

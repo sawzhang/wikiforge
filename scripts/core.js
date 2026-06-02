@@ -127,7 +127,19 @@ ${context || '（未检索到相关页）'}`;
   return { answer, citations: hits.map(h => h.slug), pages: hits };
 }
 
-module.exports = { search, getPage, readIndex, recent, ask, tokenize, WIKI_DIR, ROOT };
+// non-streaming completion (used by translation etc.)
+async function complete(prompt, { system, maxTokens = 4000 } = {}) {
+  const res = await fetch(`${MM_BASE}/v1/messages`, {
+    method: 'POST',
+    headers: { 'x-api-key': MM_KEY, 'content-type': 'application/json' },
+    body: JSON.stringify({ model: MM_MODEL, max_tokens: maxTokens, system, messages: [{ role: 'user', content: prompt }] }),
+  });
+  if (!res.ok) throw new Error(`MiniMax ${res.status}: ${(await res.text().catch(() => '')).slice(0, 200)}`);
+  const j = await res.json();
+  return (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+}
+
+module.exports = { search, getPage, readIndex, recent, ask, complete, tokenize, WIKI_DIR, ROOT };
 
 // --- CLI: node scripts/core.js ask "question" | search "query" ---
 if (require.main === module) {
