@@ -1,0 +1,13 @@
+{
+  "antiDetection": {
+    "minDelaySeconds": 4,
+    "maxDelaySeconds": 12,
+    "maxAccountsPerCycle": 10,
+    "xiaohongshu": {
+      "minDelaySeconds": 20,
+      "maxDelaySeconds": 45,
+      "maxKeywordsPerCycle": 5,
+      "maxBrandsPerCycle": 2
+    }
+  }
+}

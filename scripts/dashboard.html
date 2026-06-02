@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knowledge Base Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #09090b; --surface: #18181b; --surface2: #27272a;
+  --border: #3f3f46; --text: #fafafa; --text2: #a1a1aa; --text3: #71717a;
+  --blue: #3b82f6; --green: #22c55e; --amber: #f59e0b; --red: #ef4444;
+  --purple: #a855f7; --pink: #ec4899; --cyan: #06b6d4; --orange: #f97316;
+  --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { background: var(--bg); color: var(--text); font-family: -apple-system, "SF Pro Display", system-ui, sans-serif; min-height: 100vh }
+
+/* Header */
+.header { padding: 24px 40px; display: flex; justify-content: space-between; align-items: center }
+.header-left h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.3px }
+.header-left p { color: var(--text3); font-size: 13px; margin-top: 2px }
+.header-right { display: flex; gap: 8px; align-items: center }
+.header-right a { color: var(--text3); font-size: 13px; text-decoration: none; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--border); transition: all .2s }
+.header-right a:hover { color: var(--text); border-color: var(--text3) }
+.badge { background: var(--green); color: var(--bg); font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px }
+
+/* Layout */
+.container { padding: 0 40px 40px; max-width: 1400px; margin: 0 auto }
+.grid { display: grid; gap: 16px; margin-bottom: 16px }
+.g4 { grid-template-columns: repeat(4, 1fr) }
+.g3 { grid-template-columns: repeat(3, 1fr) }
+.g2 { grid-template-columns: 1fr 1fr }
+.g1-2 { grid-template-columns: 1fr 2fr }
+.g2-1 { grid-template-columns: 2fr 1fr }
+
+/* Cards */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; position: relative; overflow: hidden }
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px }
+.card-title { color: var(--text2); font-size: 13px; font-weight: 500 }
+.card-icon { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px }
+
+/* KPI Cards */
+.kpi .value { font-size: 36px; font-weight: 700; letter-spacing: -1px; line-height: 1 }
+.kpi .change { font-size: 12px; margin-top: 8px; display: flex; align-items: center; gap: 4px }
+.kpi .change.up { color: var(--green) }
+.kpi .change.neutral { color: var(--text3) }
+.kpi .sparkline { position: absolute; bottom: 0; right: 0; width: 120px; height: 50px; opacity: .15 }
+
+/* Chart Cards */
+.chart-card { min-height: 280px }
+.chart-card canvas { margin-top: 8px }
+
+/* Table */
+.table-card { overflow: hidden }
+.table-card table { width: 100%; border-collapse: collapse }
+.table-card th { text-align: left; color: var(--text3); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface2) }
+.table-card td { padding: 12px 16px; border-bottom: 1px solid #27272a40; font-size: 13px; white-space: nowrap }
+.table-card tr:hover { background: var(--surface2) }
+.table-card .rank { color: var(--text3); font-weight: 600; width: 40px }
+
+/* Score Badge */
+.score-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 8px; font-weight: 600; font-size: 13px }
+.score-badge.fire { background: #22c55e18; color: var(--green) }
+.score-badge.good { background: #3b82f618; color: var(--blue) }
+.score-badge.mid { background: #f59e0b18; color: var(--amber) }
+.score-badge.low { background: #ef444418; color: var(--red) }
+
+/* Progress Bar */
+.progress { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; width: 60px; display: inline-block; vertical-align: middle; margin-right: 6px }
+.progress-fill { height: 100%; border-radius: 3px; transition: width .3s }
+
+/* Source Pills */
+.source-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
+.pill { display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--surface2); border-radius: 10px; font-size: 13px }
+.pill-dot { width: 8px; height: 8px; border-radius: 50% }
+.pill-value { font-weight: 600; color: var(--text) }
+.pill-label { color: var(--text3) }
+
+/* Wiki Stats Grid */
+.wiki-stat { text-align: center; padding: 16px; border-radius: 12px; background: var(--surface2) }
+.wiki-stat .num { font-size: 28px; font-weight: 700 }
+.wiki-stat .label { font-size: 11px; color: var(--text3); margin-top: 4px; text-transform: uppercase }
+
+/* Empty State */
+.empty { color: var(--text3); text-align: center; padding: 40px; font-size: 14px }
+
+@media (max-width: 900px) {
+  .container { padding: 0 16px 24px }
+  .header { padding: 16px }
+  .g4 { grid-template-columns: 1fr 1fr }
+  .g3, .g2, .g1-2, .g2-1 { grid-template-columns: 1fr }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-left">
+    <h1>Knowledge Base</h1>
+    <p>Second Brain Dashboard</p>
+  </div>
+  <div class="header-right">
+    <span class="badge" id="status">Loading</span>
+    <a href="/">Wiki</a>
+    <a href="/api/dashboard">API</a>
+  </div>
+</div>
+<div class="container" id="app">
+  <div style="text-align:center;padding:60px;color:var(--text3)">Loading dashboard...</div>
+</div>
+
+<script>
+const C = (tag, cls, html) => { const e = document.createElement(tag); if(cls) e.className = cls; if(html) e.innerHTML = html; return e };
+const scoreClass = s => s >= 8 ? 'fire' : s >= 6 ? 'good' : s >= 4 ? 'mid' : 'low';
+const scoreEmoji = s => s >= 8 ? '&#x1F525;' : s >= 6 ? '&#x1F44D;' : s >= 4 ? '&#x1F614;' : '&#x1F44E;';
+const fmt = n => n >= 1000 ? (n/1000).toFixed(1)+'k' : n.toString();
+
+async function render() {
+  const d = await (await fetch('/api/dashboard')).json();
+  const app = document.getElementById('app');
+  const status = document.getElementById('status');
+  app.innerHTML = '';
+  status.textContent = d.lastScrape ? `Cycle #${d.scrapeCount}` : 'No data';
+
+  const w = d.wiki;
+  const totalPages = (w.companies||0)+(w.concepts||0)+(w.people||0)+(w.coffee||0)+(w.investing||0)+(w.reflection||0);
+  const totalSources = d.sources.tweets + d.sources.papers + d.sources.rss + d.sources.youtube + d.sources.xiaohongshu;
+
+  // --- KPI Row ---
+  const kpiRow = C('div', 'grid g4');
+  const kpis = [
+    { title: 'Wiki Pages', value: totalPages, sub: `${(w.totalWords||0).toLocaleString()} words`, icon: '&#x1F4DA;', color: 'var(--blue)' },
+    { title: 'Products Tracked', value: d.products.total, sub: `${d.products.scored} scored`, icon: '&#x2615;', color: 'var(--green)' },
+    { title: 'Data Collected', value: totalSources, sub: `${d.sources.tweets} tweets, ${d.sources.rss} articles`, icon: '&#x1F4E1;', color: 'var(--purple)' },
+    { title: 'Scrape Cycles', value: d.scrapeCount, sub: d.lastScrape ? `Last: ${new Date(d.lastScrape).toLocaleDateString('zh-CN')}` : 'Never', icon: '&#x1F504;', color: 'var(--cyan)' }
+  ];
+  for (const k of kpis) {
+    kpiRow.appendChild(C('div', 'card kpi', `
+      <div class="card-header"><span class="card-title">${k.title}</span><div class="card-icon" style="background:${k.color}18;color:${k.color}">${k.icon}</div></div>
+      <div class="value">${k.value}</div>
+      <div class="change neutral">${k.sub}</div>
+    `));
+  }
+  app.appendChild(kpiRow);
+
+  // --- Wiki Composition + Source Collection ---
+  const row2 = C('div', 'grid g2');
+
+  // Wiki Composition
+  const wikiCard = C('div', 'card');
+  wikiCard.innerHTML = `<div class="card-header"><span class="card-title">Wiki Composition</span></div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:10px">
+      ${[
+        {n:w.companies||0, l:'Companies', c:'var(--blue)'},
+        {n:w.concepts||0, l:'Concepts', c:'var(--purple)'},
+        {n:w.people||0, l:'People', c:'var(--pink)'},
+        {n:w.coffee||0, l:'Coffee', c:'var(--green)'},
+        {n:w.investing||0, l:'Investing', c:'var(--amber)'},
+        {n:w.reflection||0, l:'Reflection', c:'var(--cyan)'}
+      ].map(s => `<div class="wiki-stat"><div class="num" style="color:${s.c}">${s.n}</div><div class="label">${s.l}</div></div>`).join('')}
+    </div>`;
+  row2.appendChild(wikiCard);
+
+  // Source Collection
+  const srcCard = C('div', 'card');
+  srcCard.innerHTML = `<div class="card-header"><span class="card-title">Data Sources</span></div>
+    <canvas id="srcChart" height="220"></canvas>`;
+  row2.appendChild(srcCard);
+  app.appendChild(row2);
+
+  // Source chart
+  setTimeout(() => {
+    new Chart(document.getElementById('srcChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Twitter', 'Papers', 'RSS', 'YouTube', 'Xiaohongshu'],
+        datasets: [{
+          data: [d.sources.tweets, d.sources.papers, d.sources.rss, d.sources.youtube, d.sources.xiaohongshu],
+          backgroundColor: ['#3b82f6', '#a855f7', '#22c55e', '#ef4444', '#f59e0b'],
+          borderRadius: 8, barThickness: 28
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#71717a', font: { size: 11 } }, grid: { color: '#27272a' } },
+          y: { ticks: { color: '#a1a1aa', font: { size: 12 } }, grid: { display: false } }
+        }
+      }
+    });
+  }, 50);
+
+  // --- Product Rankings ---
+  if (d.products.rankings.length > 0) {
+    const tableCard = C('div', 'card table-card');
+    tableCard.innerHTML = `
+      <div class="card-header"><span class="card-title">Product Rankings</span><span style="color:var(--text3);font-size:12px">${d.products.scored} scored / ${d.products.total} tracked</span></div>
+      <table>
+        <thead><tr><th width="50">#</th><th>Brand</th><th>Product</th><th>Score</th><th>Sentiment</th><th>Avg Likes</th><th>Comments</th><th>Reviews</th></tr></thead>
+        <tbody>${d.products.rankings.map((p, i) => {
+          const cls = scoreClass(p.score);
+          const emoji = scoreEmoji(p.score);
+          const barColor = p.positiveRate > 50 ? 'var(--green)' : p.positiveRate > 25 ? 'var(--blue)' : 'var(--amber)';
+          return `<tr>
+            <td class="rank">${i+1}</td>
+            <td><strong>${p.brand}</strong></td>
+            <td>${p.name}</td>
+            <td><span class="score-badge ${cls}">${emoji} ${p.score}</span></td>
+            <td><span class="progress"><span class="progress-fill" style="width:${p.positiveRate}%;background:${barColor}"></span></span>${p.positiveRate}%</td>
+            <td>${fmt(p.avgLikes)}</td>
+            <td>${fmt(p.avgComments)}</td>
+            <td>${p.reviews}</td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table>`;
+    app.appendChild(tableCard);
+  }
+
+  // --- Score Distribution + Brand Coverage ---
+  if (d.products.scored > 0) {
+    const row3 = C('div', 'grid g2');
+
+    const scoreCard = C('div', 'card chart-card');
+    scoreCard.innerHTML = `<div class="card-header"><span class="card-title">Score Distribution</span></div><canvas id="scoreChart" height="220"></canvas>`;
+    row3.appendChild(scoreCard);
+
+    const brandCard = C('div', 'card chart-card');
+    brandCard.innerHTML = `<div class="card-header"><span class="card-title">Brand Coverage</span></div><canvas id="brandChart" height="220"></canvas>`;
+    row3.appendChild(brandCard);
+
+    app.appendChild(row3);
+
+    setTimeout(() => {
+      const sd = d.products.scoreDistribution;
+      new Chart(document.getElementById('scoreChart'), {
+        type: 'bar',
+        data: {
+          labels: ['8-10', '6-8', '4-6', '0-4'],
+          datasets: [{
+            label: 'Products',
+            data: [sd.excellent, sd.good, sd.average, sd.poor],
+            backgroundColor: ['#22c55e', '#3b82f6', '#f59e0b', '#ef4444'],
+            borderRadius: 8, barThickness: 40
+          }]
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { ticks: { color: '#71717a', stepSize: 1 }, grid: { color: '#27272a' } },
+            x: { ticks: { color: '#a1a1aa' }, grid: { display: false } }
+          }
+        }
+      });
+
+      const brands = Object.entries(d.products.brandCounts);
+      if (brands.length > 0) {
+        new Chart(document.getElementById('brandChart'), {
+          type: 'doughnut',
+          data: {
+            labels: brands.map(b => b[0]),
+            datasets: [{
+              data: brands.map(b => b[1]),
+              backgroundColor: ['#22c55e', '#3b82f6', '#ec4899', '#f59e0b', '#a855f7', '#06b6d4', '#ef4444'],
+              borderWidth: 0, hoverOffset: 8
+            }]
+          },
+          options: {
+            cutout: '65%',
+            plugins: {
+              legend: { position: 'bottom', labels: { color: '#a1a1aa', padding: 16, font: { size: 12 } } }
+            }
+          }
+        });
+      }
+    }, 100);
+  }
+
+  // --- System Status ---
+  const sysCard = C('div', 'card');
+  sysCard.innerHTML = `
+    <div class="card-header"><span class="card-title">System Status</span></div>
+    <div class="source-pills">
+      <div class="pill"><div class="pill-dot" style="background:var(--blue)"></div><span class="pill-value">${d.sources.tweets}</span><span class="pill-label">Tweets</span></div>
+      <div class="pill"><div class="pill-dot" style="background:var(--purple)"></div><span class="pill-value">${d.sources.papers}</span><span class="pill-label">Papers</span></div>
+      <div class="pill"><div class="pill-dot" style="background:var(--green)"></div><span class="pill-value">${d.sources.rss}</span><span class="pill-label">RSS Articles</span></div>
+      <div class="pill"><div class="pill-dot" style="background:var(--red)"></div><span class="pill-value">${d.sources.youtube}</span><span class="pill-label">YouTube</span></div>
+      <div class="pill"><div class="pill-dot" style="background:var(--amber)"></div><span class="pill-value">${d.sources.xiaohongshu}</span><span class="pill-label">Xiaohongshu</span></div>
+      <div class="pill"><div class="pill-dot" style="background:var(--cyan)"></div><span class="pill-value">${(w.totalWords||0).toLocaleString()}</span><span class="pill-label">Total Words</span></div>
+      <div class="pill"><div class="pill-dot" style="background:var(--pink)"></div><span class="pill-value">${w.dailyDigests||0}</span><span class="pill-label">Daily Digests</span></div>
+    </div>`;
+  app.appendChild(sysCard);
+}
+
+render();
+setInterval(render, 60000);
+</script>
+</body>
+</html>

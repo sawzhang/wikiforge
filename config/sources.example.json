@@ -1,0 +1,730 @@
+{
+  "x_accounts": {
+    "ai_labs": [
+      {
+        "name": "OpenAI",
+        "handle": "OpenAI",
+        "category": "lab"
+      },
+      {
+        "name": "Anthropic",
+        "handle": "AnthropicAI",
+        "category": "lab"
+      },
+      {
+        "name": "Google DeepMind",
+        "handle": "GoogleDeepMind",
+        "category": "lab"
+      },
+      {
+        "name": "Meta AI",
+        "handle": "AIatMeta",
+        "category": "lab"
+      },
+      {
+        "name": "Mistral AI",
+        "handle": "MistralAI",
+        "category": "lab"
+      },
+      {
+        "name": "xAI",
+        "handle": "xai",
+        "category": "lab"
+      },
+      {
+        "name": "Cohere",
+        "handle": "CohereForAI",
+        "category": "lab"
+      },
+      {
+        "name": "AI21 Labs",
+        "handle": "AI21Labs",
+        "category": "lab"
+      },
+      {
+        "name": "Stability AI",
+        "handle": "StabilityAI",
+        "category": "lab"
+      },
+      {
+        "name": "Hugging Face",
+        "handle": "huggingface",
+        "category": "lab"
+      }
+    ],
+    "ai_leaders": [
+      {
+        "name": "Sam Altman",
+        "handle": "sama",
+        "category": "leader"
+      },
+      {
+        "name": "Dario Amodei",
+        "handle": "DarioAmodei",
+        "category": "leader"
+      },
+      {
+        "name": "Demis Hassabis",
+        "handle": "demishassabis",
+        "category": "leader"
+      },
+      {
+        "name": "Yann LeCun",
+        "handle": "ylecun",
+        "category": "leader"
+      },
+      {
+        "name": "Andrej Karpathy",
+        "handle": "karpathy",
+        "category": "leader"
+      },
+      {
+        "name": "Jim Fan",
+        "handle": "DrJimFan",
+        "category": "leader"
+      },
+      {
+        "name": "Fei-Fei Li",
+        "handle": "drfeifei",
+        "category": "leader"
+      },
+      {
+        "name": "Arthur Mensch",
+        "handle": "arthurmensch",
+        "category": "leader"
+      },
+      {
+        "name": "Emad Mostaque",
+        "handle": "EMostaque",
+        "category": "leader"
+      }
+    ],
+    "ai_builders": [
+      {
+        "name": "Swyx",
+        "handle": "swyx",
+        "category": "builder"
+      },
+      {
+        "name": "Simon Willison",
+        "handle": "simonw",
+        "category": "builder"
+      },
+      {
+        "name": "Harrison Chase",
+        "handle": "hwchase17",
+        "category": "builder"
+      },
+      {
+        "name": "Amjad Masad",
+        "handle": "amasad",
+        "category": "builder"
+      },
+      {
+        "name": "Guillermo Rauch",
+        "handle": "rauchg",
+        "category": "builder"
+      },
+      {
+        "name": "Alex Albert",
+        "handle": "alexalbert",
+        "category": "builder"
+      },
+      {
+        "name": "Logan Kilpatrick",
+        "handle": "OfficialLoganK",
+        "category": "builder"
+      },
+      {
+        "name": "Lilian Weng",
+        "handle": "lilianweng",
+        "category": "builder"
+      },
+      {
+        "name": "Elvis Saravia",
+        "handle": "omarsar",
+        "category": "builder"
+      },
+      {
+        "name": "Chip Huyen",
+        "handle": "chipro",
+        "category": "builder"
+      }
+    ],
+    "ai_research": [
+      {
+        "name": "Papers With Code",
+        "handle": "paperswithcode",
+        "category": "research"
+      },
+      {
+        "name": "AK",
+        "handle": "_akhalid",
+        "category": "research"
+      },
+      {
+        "name": "AI Explained",
+        "handle": "AIExplainedYT",
+        "category": "research"
+      },
+      {
+        "name": "Weights & Biases",
+        "handle": "weights_biases",
+        "category": "research"
+      },
+      {
+        "name": "ML Street Talk",
+        "handle": "MLSTReetTalk",
+        "category": "research"
+      }
+    ],
+    "ai_educators": [
+      {
+        "name": "WorldofAI",
+        "handle": "intheworldofai",
+        "category": "educator"
+      },
+      {
+        "name": "Matt Shumer",
+        "handle": "mattshumer_",
+        "category": "educator"
+      },
+      {
+        "name": "Riley Brown",
+        "handle": "rileybrown",
+        "category": "educator"
+      }
+    ],
+    "coffee_industry": [
+      {
+        "name": "Specialty Coffee Association",
+        "handle": "SCAnews",
+        "category": "coffee"
+      },
+      {
+        "name": "Barista Magazine",
+        "handle": "BaristaMedia",
+        "category": "coffee"
+      },
+      {
+        "name": "James Hoffmann",
+        "handle": "jimseven",
+        "category": "coffee"
+      },
+      {
+        "name": "Starbucks",
+        "handle": "Starbucks",
+        "category": "coffee"
+      },
+      {
+        "name": "Cropster",
+        "handle": "cropster",
+        "category": "coffee"
+      },
+      {
+        "name": "Scott Rao",
+        "handle": "scottrao",
+        "category": "coffee"
+      },
+      {
+        "name": "Decent Espresso",
+        "handle": "decentespresso",
+        "category": "coffee"
+      }
+    ],
+    "milk_tea": [
+      {
+        "name": "Nayuki 奈雪",
+        "handle": "NayukiTea",
+        "category": "milk_tea"
+      }
+    ],
+    "investing": [
+      {
+        "name": "Your Handle",
+        "handle": "your_handle",
+        "category": "investing"
+      }
+    ]
+  },
+  "blogs": [
+    {
+      "name": "OpenAI Blog",
+      "url": "https://openai.com/blog",
+      "twitter": "OpenAI"
+    },
+    {
+      "name": "Anthropic Blog",
+      "url": "https://www.anthropic.com/news",
+      "twitter": "AnthropicAI"
+    },
+    {
+      "name": "Google AI Blog",
+      "url": "https://blog.google/technology/ai/",
+      "twitter": "GoogleAI"
+    },
+    {
+      "name": "Meta AI Blog",
+      "url": "https://ai.meta.com/blog/",
+      "twitter": "MetaAI"
+    },
+    {
+      "name": "Mistral Blog",
+      "url": "https://mistral.ai/news/",
+      "twitter": "MistralAI"
+    },
+    {
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog",
+      "twitter": "huggingface"
+    },
+    {
+      "name": "DeepMind Blog",
+      "url": "https://deepmind.google/discover/blog/",
+      "twitter": "GoogleDeepMind"
+    },
+    {
+      "name": "NVIDIA AI Blog",
+      "url": "https://blogs.nvidia.com/blog/category/deep-learning/",
+      "twitter": "NVIDIAAIDev"
+    },
+    {
+      "name": "Microsoft AI Blog",
+      "url": "https://blogs.microsoft.com/ai/",
+      "twitter": "MSFTResearch"
+    },
+    {
+      "name": "Amazon Science",
+      "url": "https://www.amazon.science/blog",
+      "twitter": "AmazonScience"
+    }
+  ],
+  "keywords": {
+    "models": [
+      "GPT-5",
+      "GPT-4o",
+      "Claude 4",
+      "Claude Opus",
+      "Claude Sonnet",
+      "Gemini 2",
+      "Gemini Ultra",
+      "Llama 4",
+      "Mistral Large",
+      "Grok",
+      "Command R+",
+      "Stable Diffusion 4",
+      "DALL-E 4",
+      "Sora",
+      "Midjourney V7",
+      "Flux"
+    ],
+    "techniques": [
+      "reasoning model",
+      "chain of thought",
+      "test-time compute",
+      "RLHF",
+      "DPO",
+      "constitutional AI",
+      "RAG",
+      "retrieval augmented",
+      "fine-tuning",
+      "LoRA",
+      "QLoRA",
+      "mixture of experts",
+      "MoE",
+      "sparse attention",
+      "flash attention",
+      "speculative decoding",
+      "knowledge distillation",
+      "GRPO",
+      "reinforcement learning"
+    ],
+    "concepts": [
+      "AGI",
+      "ASI",
+      "superintelligence",
+      "AI safety",
+      "alignment",
+      "AI agent",
+      "agentic",
+      "tool use",
+      "function calling",
+      "computer use",
+      "MCP",
+      "model context protocol",
+      "multimodal",
+      "vision language model",
+      "VLM",
+      "world model",
+      "embodied AI",
+      "robotics foundation model",
+      "AI coding",
+      "vibe coding",
+      "AI IDE",
+      "context window",
+      "long context"
+    ],
+    "infrastructure": [
+      "GPU cluster",
+      "H100",
+      "H200",
+      "B200",
+      "GB200",
+      "TPU v6",
+      "inference optimization",
+      "serving",
+      "quantization",
+      "GGUF",
+      "vLLM",
+      "TensorRT",
+      "triton",
+      "CUDA",
+      "MLX",
+      "training cost",
+      "scaling law",
+      "chinchilla",
+      "compute optimal"
+    ],
+    "products": [
+      "ChatGPT",
+      "Claude Code",
+      "Cursor",
+      "Copilot",
+      "Windsurf",
+      "Devin",
+      "Perplexity",
+      "NotebookLM",
+      "Gemini app",
+      "Claude app",
+      "OpenAI API",
+      "Anthropic API",
+      "Vertex AI",
+      "Azure OpenAI",
+      "Bedrock",
+      "Replit Agent",
+      "v0",
+      "bolt.new",
+      "Lovable"
+    ],
+    "trending": [
+      "open source AI",
+      "open weight",
+      "AI regulation",
+      "AI executive order",
+      "AI benchmark",
+      "MMLU",
+      "HumanEval",
+      "SWE-bench",
+      "GPQA",
+      "AI startup funding",
+      "AI acquisition",
+      "foundation model",
+      "synthetic data",
+      "data flywheel",
+      "AI moat"
+    ],
+    "coffee": [
+      "specialty coffee",
+      "third wave",
+      "single origin",
+      "direct trade",
+      "SCA",
+      "coffee processing",
+      "natural process",
+      "washed process",
+      "honey process",
+      "espresso",
+      "pour over",
+      "cold brew",
+      "roast profile",
+      "Q grader",
+      "cupping score",
+      "coffee tech",
+      "smart cafe",
+      "Starbucks",
+      "Luckin",
+      "Manner",
+      "Tim Hortons",
+      "Peet's",
+      "coffee chain",
+      "cafe tech",
+      "digital ordering",
+      "喜茶",
+      "奈雪",
+      "霸王茶姬",
+      "蜜雪冰城",
+      "茶百道",
+      "古茗",
+      "milk tea",
+      "bubble tea",
+      "tea chain",
+      "新茶饮",
+      "奶茶",
+      "Cropster",
+      "roast curve",
+      "extraction yield",
+      "TDS",
+      "latte art",
+      "barista",
+      "coffee subscription",
+      "bean to cup"
+    ],
+    "investing": [
+      "value investing",
+      "quantitative",
+      "factor investing",
+      "momentum",
+      "earnings",
+      "PE ratio",
+      "dividend",
+      "portfolio",
+      "A股",
+      "美股",
+      "港股",
+      "ETF",
+      "index fund",
+      "real estate",
+      "房产",
+      "rental yield"
+    ]
+  },
+  "rss_feeds": {
+    "coffee_media": [
+      {
+        "name": "Perfect Daily Grind",
+        "url": "https://perfectdailygrind.com/feed/",
+        "lang": "en",
+        "domain": "coffee"
+      },
+      {
+        "name": "Barista Magazine",
+        "url": "https://www.baristamagazine.com/feed/",
+        "lang": "en",
+        "domain": "coffee"
+      },
+      {
+        "name": "Sprudge",
+        "url": "https://sprudge.com/feed",
+        "lang": "en",
+        "domain": "coffee"
+      },
+      {
+        "name": "Daily Coffee News",
+        "url": "https://dailycoffeenews.com/feed/",
+        "lang": "en",
+        "domain": "coffee"
+      },
+      {
+        "name": "SCA News",
+        "url": "https://sca.coffee/sca-news/feed",
+        "lang": "en",
+        "domain": "coffee"
+      }
+    ],
+    "china_fb": [
+      {
+        "name": "36氪",
+        "url": "https://36kr.com/feed",
+        "lang": "zh",
+        "domain": "coffee",
+        "note": "Full 36kr feed, filter for coffee/F&B/consumer keywords"
+      },
+      {
+        "name": "FoodTalks全球食品资讯",
+        "url": "https://www.foodtalks.cn/rss",
+        "lang": "zh",
+        "domain": "coffee",
+        "note": "May need JS render, fallback to WebFetch"
+      }
+    ],
+    "coffee_tech": [
+      {
+        "name": "Cropster Blog",
+        "url": "https://www.cropster.com/blog/feed/",
+        "lang": "en",
+        "domain": "coffee"
+      },
+      {
+        "name": "Toast Restaurant Tech",
+        "url": "https://pos.toasttab.com/blog/rss.xml",
+        "lang": "en",
+        "domain": "coffee"
+      }
+    ]
+  },
+  "youtube_channels": {
+    "coffee": [
+      {
+        "name": "James Hoffmann",
+        "id": "@jameshoffmann",
+        "lang": "en",
+        "domain": "coffee"
+      },
+      {
+        "name": "Lance Hedrick",
+        "id": "@LanceHedrick",
+        "lang": "en",
+        "domain": "coffee"
+      },
+      {
+        "name": "Sprometheus",
+        "id": "@Sprometheus",
+        "lang": "en",
+        "domain": "coffee"
+      },
+      {
+        "name": "European Coffee Trip",
+        "id": "@EuropeanCoffeeTrip",
+        "lang": "en",
+        "domain": "coffee"
+      }
+    ],
+    "coffee_tech": [
+      {
+        "name": "Morgan Drinks Coffee",
+        "id": "@MorganDrinksCoffee",
+        "lang": "en",
+        "domain": "coffee"
+      },
+      {
+        "name": "Decent Espresso",
+        "id": "@decentespresso",
+        "lang": "en",
+        "domain": "coffee"
+      }
+    ]
+  },
+  "xiaohongshu": {
+    "search_keywords": [
+      "瑞幸苹果茉莉",
+      "苹果茉莉",
+      "瑞幸新品测评",
+      "星巴克新品",
+      "星巴克测评",
+      "瑞幸新品",
+      "瑞幸",
+      "喜茶新品",
+      "霸王茶姬新品",
+      "奈雪新品",
+      "咖啡测评",
+      "精品咖啡推荐",
+      "手冲咖啡",
+      "咖啡店数字化",
+      "智能咖啡",
+      "咖啡科技",
+      "奶茶行业分析",
+      "茶饮趋势",
+      "新消费品牌"
+    ],
+    "monitor_accounts_note": "XHS MCP only supports keyword search, not account-based feed. Account names added to search_keywords instead.",
+    "monitor_accounts": [],
+    "auto_keywords": [
+      {
+        "keyword": "全冰黑巧美式",
+        "brand": "瑞幸",
+        "mentions": 7,
+        "addedAt": "2026-06-01"
+      }
+    ]
+  },
+  "search_queries": [
+    "AI breakthrough",
+    "new AI model release",
+    "LLM benchmark results",
+    "AI agent framework",
+    "AI coding tool",
+    "foundation model update",
+    "AI safety alignment",
+    "AI startup funding",
+    "open source AI model",
+    "AI product launch"
+  ],
+  "papers": {
+    "sources": [
+      {
+        "name": "arXiv cs.AI",
+        "url": "https://arxiv.org/list/cs.AI/recent",
+        "type": "arxiv_listing",
+        "category": "cs.AI",
+        "description": "AI research papers, including agents, reasoning, planning"
+      },
+      {
+        "name": "arXiv cs.CL",
+        "url": "https://arxiv.org/list/cs.CL/recent",
+        "type": "arxiv_listing",
+        "category": "cs.CL",
+        "description": "NLP and LLM papers, language agents, tool use"
+      },
+      {
+        "name": "arXiv cs.LG",
+        "url": "https://arxiv.org/list/cs.LG/recent",
+        "type": "arxiv_listing",
+        "category": "cs.LG",
+        "description": "Machine learning, training methods, architectures"
+      },
+      {
+        "name": "arXiv cs.MA",
+        "url": "https://arxiv.org/list/cs.MA/recent",
+        "type": "arxiv_listing",
+        "category": "cs.MA",
+        "description": "Multi-agent systems"
+      },
+      {
+        "name": "HuggingFace Papers",
+        "url": "https://huggingface.co/papers",
+        "type": "huggingface",
+        "description": "Community-curated trending AI papers with upvotes"
+      }
+    ],
+    "search_queries": [
+      "AI agent",
+      "LLM agent",
+      "tool use language model",
+      "agentic workflow",
+      "code generation LLM",
+      "multi-agent system",
+      "reasoning chain of thought",
+      "retrieval augmented generation",
+      "function calling LLM",
+      "computer use agent"
+    ],
+    "arxiv_search_template": "https://arxiv.org/search/?query={query}&searchtype=all&order=-announced_date_first",
+    "filter_keywords": [
+      "agent",
+      "agentic",
+      "tool use",
+      "function calling",
+      "planning",
+      "reasoning",
+      "chain of thought",
+      "code generation",
+      "self-play",
+      "RLHF",
+      "reward model",
+      "alignment",
+      "instruction following",
+      "multi-agent",
+      "autonomous",
+      "embodied",
+      "grounding",
+      "retrieval",
+      "RAG",
+      "context window",
+      "long context",
+      "benchmark",
+      "evaluation",
+      "safety",
+      "red team",
+      "fine-tuning",
+      "PEFT",
+      "LoRA",
+      "quantization",
+      "vision language",
+      "multimodal",
+      "world model",
+      "MCP",
+      "model context protocol",
+      "computer use"
+    ]
+  }
+}

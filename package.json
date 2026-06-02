@@ -1,0 +1,24 @@
+{
+  "name": "wikiforge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosting LLM knowledge platform: scrape sources, compile them into a living wiki, serve to humans (web+chat), agents (MCP), and programs (API).",
+  "type": "commonjs",
+  "scripts": {
+    "cycle": "node scripts/cycle.js",
+    "daemon": "node scripts/daemon.js",
+    "daemon:start": "bash scripts/daemonctl.sh start",
+    "daemon:stop": "bash scripts/daemonctl.sh stop",
+    "daemon:status": "bash scripts/daemonctl.sh status",
+    "daemon:logs": "bash scripts/daemonctl.sh logs",
+    "serve": "node scripts/server.js",
+    "serve:legacy": "node scripts/serve.js",
+    "mcp": "node scripts/mcp-server.js",
+    "mcp:http": "node scripts/mcp-server.js --http 3200",
+    "ask": "node scripts/core.js ask"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "croner": "^9.1.0"
+  }
+}

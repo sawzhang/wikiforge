@@ -1,0 +1,27 @@
+{
+  "schedule": {
+    "cron": "0 * * * *",
+    "timezone": "Asia/Shanghai"
+  },
+  "runOnStart": false,
+  "jobs": {
+    "twitter": true,
+    "papers": true,
+    "extras": true,
+    "compile": true
+  },
+  "compile": {
+    "enabled": true,
+    "provider": "minimax",
+    "timeoutMinutes": 20
+  },
+  "papers": {
+    "maxResultsPerSource": 20,
+    "downloadPdfs": true
+  },
+  "health": {
+    "port": 3100
+  },
+  "proxy": "http://127.0.0.1:1087",
+  "staleMultiplier": 3
+}

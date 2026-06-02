@@ -1,0 +1,27 @@
+# scraped data & generated knowledge (yours — stays local)
+raw/
+wiki/**/*.md
+wiki/_search.json
+
+# runtime state
+state.json
+state.json.bak
+state-*.json
+
+# secrets & personal config
+.env
+config/secrets.json
+config/sources.json
+*.key
+*.crt
+
+# backups & temp
+*.bak
+*.bak.*
+*.tmp
+
+# build / runtime
+node_modules/
+logs/
+*.pid
+.claude/settings.local.json
